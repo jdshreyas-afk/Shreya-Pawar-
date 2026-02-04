@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shreya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  width:100vw;height:100vh;overflow:hidden;
+  font-family:'Montserrat',sans-serif;
+}
+
+/* COMMON PAGES */
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+.active{display:flex}
+
+/* PAGE 1 */
+#page1{
+  background:linear-gradient(135deg,#ff4d6d,#c77dff,#ff758f);
+  background-size:400% 400%;
+  animation:gradient 8s infinite;
+}
+@keyframes gradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+#question{
+  font-size:4rem;
+  color:white;
+  text-shadow:0 0 30px hotpink;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.1)}}
+
+.buttons{margin-top:40px;display:flex;gap:40px}
+button{
+  padding:18px 50px;
+  font-size:1.8rem;
+  border-radius:60px;
+  border:none;
+  font-weight:900;
+  cursor:pointer;
+}
+#yesBtn{
+  background:linear-gradient(45deg,#ff4d6d,#ff85a1);
+  color:white;
+}
+#noBtn{
+  background:white;
+  color:#ff4d6d;
+  position:relative;
+}
+
+/* PAGE 2 */
+#page2{background:black}
+.big-gif{
+  position:absolute;
+  width:50vw;
+  opacity:.75;
+}
+#page2 h1{
+  z-index:5;
+  color:white;
+  font-size:3.5rem;
+  text-shadow:0 0 40px hotpink;
+}
+
+/* PAGE 3 */
+#page3{background:#ff85a1}
+#page3 h1{
+  font-family:'Pacifico',cursive;
+  font-size:5rem;
+  color:white;
+  text-shadow:0 0 30px #ff4d6d;
+}
+
+/* PAGE 4 */
+#page4{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+#page4 h1{
+  font-size:3.8rem;
+  color:white;
+  text-shadow:0 0 30px hotpink;
+}
+
+/* PAGE 5 */
+#page5{background:black}
+#page5 h1{
+  font-size:4rem;
+  color:#ff85a1;
+  text-shadow:0 0 40px #ff4d6d;
+}
+
+/* BIG FALLING HEARTS */
+.heart{
+  position:fixed;
+  top:-10vh;
+  opacity:0.45;
+  pointer-events:none;
+  animation:fallHeart linear infinite;
+  filter:drop-shadow(0 0 20px hotpink);
+}
+@keyframes fallHeart{
+  from{transform:translateY(-10vh) rotate(0deg)}
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;height:8px;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0deg)}
+  to{transform:translateY(110vh) rotate(720deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div id="question">SHREYA, WILL YOU BE MY VALENTINE? ❤️</div>
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <img class="big-gif" src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" style="left:0">
+  <img class="big-gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" style="right:0">
+  <h1>Look at us, SHREYA 💕</h1>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>You’ll Always Be Mine ❤️</h1>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>I choose YOU,<br>every lifetime 💖</h1>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>Forever starts with us 💍✨</h1>
+</div>
+
+<script>
+let current=1;
+const total=5;
+const music=document.getElementById("music");
+
+function nextPage(){
+  if(current<total){
+    document.getElementById(`page${current}`).classList.remove("active");
+    current++;
+    document.getElementById(`page${current}`).classList.add("active");
+  }
+}
+
+/* YES FLOW */
+document.getElementById("yesBtn").onclick=()=>{
+  music.play();
+  nextPage();
+  setTimeout(nextPage,3000);
+  setTimeout(nextPage,6000);
+  setTimeout(nextPage,9000);
+};
+
+/* NO BUTTON ESCAPE */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+  noBtn.style.left=Math.random()*70+"vw";
+  noBtn.style.top=Math.random()*70+"vh";
+});
+
+/* SWIPE */
+let startX=0;
+document.body.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+});
+document.body.addEventListener("touchend",e=>{
+  if(e.changedTouches[0].clientX < startX-50) nextPage();
+});
+
+/* BIG FALLING HEARTS – ALL PAGES */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText=["❤️","💖","💕","💘","💝","💞"][Math.floor(Math.random()*6)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(90+Math.random()*60)+"px"; // 🔥 VERY LARGE
+  heart.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),12000);
+},400);
+
+/* CONFETTI */
+setInterval(()=>{
+  for(let i=0;i<12;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+},2000);
+</script>
+
+</body>
+</html>
